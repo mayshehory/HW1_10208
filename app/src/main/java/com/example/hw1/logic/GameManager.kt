@@ -1,10 +1,10 @@
 package com.example.hw1.logic
 
-import com.example.hw1.utillities.Constants
+import com.example.hw1.utilities.Constants
 
 class GameManager(private var lifeCount: Int) {
 
-     var currentCol = 1
+     var currentCol = 2
         private set
     val rows = Constants.Game.ROWS
     val cols = Constants.Game.COLS
@@ -14,12 +14,18 @@ class GameManager(private var lifeCount: Int) {
     var crashes = 0
         private set
 
+    var score = 0
+        private set
+
+    var distance = 0
+        private set
+
     val isGameOver: Boolean
         get() = crashes >= lifeCount
 
-    private var stepsUntilNextVampire = 1
+    private var stepsUntilNextItem = 1
 
-    private fun randomNextVampire(): Int {
+    private fun randomNextItem(): Int {
         return (1..4).random()
     }
 
@@ -31,16 +37,17 @@ class GameManager(private var lifeCount: Int) {
 
 
     fun moveRight() {
-        if (currentCol < 2) {
+        if (currentCol < cols-1) {
             currentCol++
         }
     }
 
     fun resetGame() {
         cleanGrid()
-        stepsUntilNextVampire = 2
-        currentCol= 1
+        stepsUntilNextItem = 2
+        currentCol= 2
         crashes = 0
+        score = 0
     }
 
     private fun cleanGrid() {
@@ -63,12 +70,16 @@ class GameManager(private var lifeCount: Int) {
         if(grid[rows-1][currentCol]==1){
             loseLife()
             return true
+        } else if (grid[rows-1][currentCol]==2){
+            score ++
         }
         return false
     }
 
+
     fun updateGameStep(): Boolean{
         val hit = checkIfCrashed()
+        distance++
 
         for(i in rows-1 downTo 1){
             for(j in 0 until cols){
@@ -78,12 +89,12 @@ class GameManager(private var lifeCount: Int) {
 
         for (j in 0 until cols) grid[0][j] = 0
 
-        stepsUntilNextVampire--
+        stepsUntilNextItem--
 
-        if (stepsUntilNextVampire == 0) {
+        if (stepsUntilNextItem == 0) {
             val randomCol = (0 until cols).random()
-            grid[0][randomCol] = 1
-            stepsUntilNextVampire = randomNextVampire()
+            grid[0][randomCol] = (1..2).random()
+            stepsUntilNextItem = randomNextItem()
         }
 
         return hit

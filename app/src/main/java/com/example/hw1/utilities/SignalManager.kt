@@ -1,4 +1,4 @@
-package com.example.hw1.utillities
+package com.example.hw1.utilities
 
 import android.content.Context
 import android.os.Build

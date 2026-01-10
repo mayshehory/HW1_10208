@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <resources>
-    <dimen name="title_size">32sp</dimen>
+    <dimen name="title_size">40sp</dimen>
     <dimen name="default_margin">15dp</dimen>
     <dimen name="heart_size">40dp</dimen>
     <dimen name="heart_width">40dp</dimen>
@@ -11,4 +11,5 @@
     <dimen name="vampire_height">90dp</dimen>
     <dimen name="vampire_width">90dp</dimen>
     <dimen name="hunter_margin">100dp</dimen>
+    <dimen name="button_size">300dp</dimen>
 </resources>

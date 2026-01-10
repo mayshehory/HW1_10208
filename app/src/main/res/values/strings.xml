@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">HW1</string>
+    <string name="google_maps_key">AIzaSyB3HJocfb0QEzZ8FxmjqTVbnoR6gnwelfI</string>
+    <string name="please_enter_your_name">Please Enter Your Name:</string>
+    <string name="save">save</string>
+    <string name="top_players">TOP PLAYERS</string>
+    <string name="score">SCORE</string>
+    <string name="name">NAME</string>
+    <string name="rank">RANK</string>
+    <string name="enter_game_mode">Enter Game Mode</string>
+    <string name="fast_mode">Fast Mode</string>
+    <string name="sensor_mode">Sensor Mode</string>
+    <string name="high_score_table">High Score Table</string>
+    <string name="slow_mode">Slow Mode</string>
+    <string name="huntimg_vampires">HUNTIMG VAMPIRES</string>
+
 </resources>
+

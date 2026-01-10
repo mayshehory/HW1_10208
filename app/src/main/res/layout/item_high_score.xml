@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:layout_marginVertical="4dp">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/item_LBL_rank"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        tools:text="0"
+        android:layout_weight="0.4"
+        android:gravity="center"
+        android:textColor="@color/white"/>
+
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/item_LBL_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        tools:text="name"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/white"/>
+
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/item_LBL_score"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        tools:text="0000"
+        android:layout_weight="0.4"
+        android:gravity="center"
+        android:textColor="@color/white"/>
+
+</LinearLayout>

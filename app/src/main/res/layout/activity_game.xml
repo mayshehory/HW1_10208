@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_color"
+    tools:context=".GameActivity">
+
+    <ImageView
+        android:id="@+id/main_IMG_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background"
+        android:scaleType="centerCrop" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/main_LBL_score"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="000"
+        android:textColor="@color/white"
+        android:textSize="@dimen/title_size"
+        android:layout_margin="@dimen/default_margin"
+        android:layout_alignParentLeft="true"/>
+
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/main_LAY_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="@dimen/default_margin"
+        android:layout_marginRight="@dimen/default_margin"
+        android:gravity="center_vertical">
+
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/main_FAB_left"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/buttons_color"
+            android:clickable="true"
+            app:srcCompat="@drawable/left"
+            app:tint="@color/white" />
+
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/main_LBL_distance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="@dimen/title_size"
+            tools:text="0M"
+            android:layout_weight="1"
+            android:gravity="center"/>
+
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/main_FAB_right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/buttons_color"
+            android:clickable="true"
+            app:srcCompat="@drawable/right"
+            app:tint="@color/white" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/main_LAY_hearts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="25dp"
+        android:layout_marginRight="@dimen/default_margin">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_heart0"
+            android:layout_width="@dimen/heart_width"
+            android:layout_height="@dimen/heart_height"
+            android:tint="@color/heart_color"
+            app:srcCompat="@drawable/heart" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_heart1"
+            android:layout_width="@dimen/heart_width"
+            android:layout_height="@dimen/heart_height"
+            android:layout_marginLeft="@dimen/default_margin"
+            android:layout_marginRight="@dimen/default_margin"
+            android:tint="@color/heart_color"
+            app:srcCompat="@drawable/heart" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_heart2"
+            android:layout_width="@dimen/heart_width"
+            android:layout_height="@dimen/heart_height"
+            android:tint="@color/heart_color"
+            app:srcCompat="@drawable/heart" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <LinearLayout
+        android:id="@+id/main_LAY_board"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/main_LAY_hearts"
+        android:layout_above="@+id/main_LAY_bottom"
+        android:orientation="vertical"
+        android:weightSum="7"
+        android:paddingHorizontal="@dimen/default_margin"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:id="@+id/main_LAY_row0"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:weightSum="5"
+            android:orientation="horizontal">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire00" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin00" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire01" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin01" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire02" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin02" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire03" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin03" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire04" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin04" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/main_LAY_row1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:weightSum="5"
+            android:orientation="horizontal">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire10" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin10" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire11" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin11" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire12" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin12" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire13" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin13" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire14" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin14" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/main_LAY_row2"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:weightSum="5"
+            android:orientation="horizontal">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire20" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin20" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire21" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin21" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire22" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin22" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire23" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin23" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire24" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin24" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/main_LAY_row3"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:weightSum="5"
+            android:orientation="horizontal">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire30" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin30" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire31" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin31" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire32" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin32" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire33" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin33" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire34" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin34" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/main_LAY_row4"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:weightSum="5"
+            android:orientation="horizontal">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire40" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin40" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire41" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin41" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire42" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin42" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire43" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin43" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire44" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin44" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/main_LAY_row5"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:weightSum="5"
+            android:orientation="horizontal">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire50" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin50" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire51" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin51" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire52" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin52" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire53" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin53" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_vampire54" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp" android:visibility="invisible" app:srcCompat="@drawable/vampire" />
+                <androidx.appcompat.widget.AppCompatImageView android:id="@+id/main_IMG_coin54" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="8dp" android:visibility="invisible" app:srcCompat="@drawable/coin" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/main_LAY_hunters"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:weightSum="5">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_hunter0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="fitCenter"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/hunter" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_hunter1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="fitCenter"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/hunter" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_hunter2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="fitCenter"
+                android:visibility="visible"
+                app:srcCompat="@drawable/hunter" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_hunter3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="fitCenter"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/hunter" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_hunter4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="fitCenter"
+                android:visibility="invisible"
+                app:srcCompat="@drawable/hunter" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+</RelativeLayout>
+
